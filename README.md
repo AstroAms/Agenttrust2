@@ -203,5 +203,3 @@ To shop on Hoodi, run `NETWORK=hoodi npm run web` and open http://localhost:3000
 - Let one permission cover several approved recipients
 - An independent security audit before any use with real funds
 
-## Credits
-AgentTrust builds on our earlier [v1](https://github.com/AstroAms/agenttrust): AstroAms wrote the first version, and Sreyas Malla designed the web interface.
