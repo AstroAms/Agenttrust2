@@ -9,7 +9,7 @@ smart contract checks every payment against it and records every blocked attempt
 
 | | |
 |---|---|
-| **Demo video** | VIDEO_LINK_HERE |
+| **Demo video** | https://youtu.be/cDAmvnbl9f0 , https://drive.google.com/drive/folders/1kFiD1-PSB8vfuhaAwHza7VfR-NQy9s19?usp=sharing |
 | **Team** | OPENCHAIN: PRIYANGSHU , Md.Mahaboob Ali , Sreyas malla , Amrendra Pratap Singh |
 | **Blockchain** | Ethereum (Solidity), live on the Hoodi testnet |
 | **Live contract** | [`0x3C8Cd7f44fD624fEbcE4157A6Ffd8ab69d720173`](https://hoodi.etherscan.io/address/0x3C8Cd7f44fD624fEbcE4157A6Ffd8ab69d720173) |
