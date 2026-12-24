@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="On-chain spending permissions for AI agents.">
+  <title>AgentTrust — On-Chain Spending Permissions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="brand" href="#top" aria-label="AgentTrust home">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" stroke="#172B3A" stroke-width="1.5"/>
+          <path d="M12 6.5V17.5" stroke="#172B3A" stroke-width="1.5"/>
+          <path d="M7.5 12H16.5" stroke="#A47750" stroke-width="1.5"/>
+        </svg>
+        <span>AgentTrust</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary sections">
+        <a href="#overview">Overview</a>
+        <a href="#compare">Attack test</a>
+        <a href="#controls">Controls</a>
+        <a href="#payments">Payments</a>
+        <a href="shop.html">Shopping agent</a>
+      </nav>
+
+      <div class="masthead-meta">
+        <span id="conn-pill" class="status-pill" aria-live="polite">Loading</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="container intro-grid">
+        <div>
+          <p class="eyebrow">On-chain custody &amp; policy</p>
+          <h1 id="page-title">AgentTrust</h1>
+          <p class="intro-lead">
+            Your agent can be fooled. Its budget still holds. The vault contract checks every payment and records each blocked attempt.
+          </p>
+        </div>
+
+        <div class="connect-panel">
+          <label class="field-label" for="addr">
+            <span>Vault contract address</span>
+            <span id="network" class="field-hint"></span>
+          </label>
+          <div class="input-group">
+            <input id="addr" type="text" readonly placeholder="0x…">
+            <a class="btn-primary button-link" href="shop.html">Open shopping agent</a>
+          </div>
+          <div class="connect-footer">
+            <p id="msg" role="status" aria-live="polite">Loading the vault…</p>
+            <a id="scan" class="scan-link" target="_blank" rel="noopener noreferrer" hidden>View on Etherscan <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="overview" aria-labelledby="overview-heading">
+      <div class="container">
+        <div class="band-header">
+          <div class="band-title-wrap">
+            <span class="band-index">01</span>
+            <h2 id="overview-heading">Overview</h2>
+          </div>
+          <span id="contract-meta" class="band-meta">No contract loaded</span>
+        </div>
+
+        <div class="metrics-ledger" role="region" aria-label="Contract overview metrics">
+          <div class="metric-row metric-row--primary">
+            <div class="metric-cell metric-cell--hero">
+              <div class="metric-label">Balance</div>
+              <div class="metric-value metric-value--hero" id="bal">–</div>
+              <p class="metric-sub">Funds held by the vault contract</p>
+            </div>
+
+            <div class="metric-cell metric-cell--hero">
+              <div class="metric-label-row">
+                <div class="metric-label">Spent from signed budget</div>
+                <span id="spend-pct" class="metric-pct mono">–</span>
+              </div>
+              <div class="metric-value metric-value--hero" id="spent">–</div>
+              <p class="metric-sub" id="spent-limit">–</p>
+              <div class="meter-track" aria-hidden="true">
+                <div id="spend-meter" class="meter-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="metric-row metric-row--secondary">
+            <div class="metric-cell metric-cell--compact">
+              <div class="metric-label">Agent</div>
+              <div class="metric-inline">
+                <div class="metric-value agent-status" id="ag">–</div>
+                <span class="metric-sub metric-sub--inline" id="ag-addr">Execution authority</span>
+              </div>
+            </div>
+
+            <div class="metric-cell metric-cell--compact">
+              <div class="metric-label">Permission ends</div>
+              <div class="metric-inline">
+                <div class="metric-value is-date" id="exp">–</div>
+                <span class="metric-sub metric-sub--inline">Signed by the owner</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="compare" aria-labelledby="compare-heading">
+      <div class="container">
+        <div class="band-header">
+          <div class="band-title-wrap">
+            <span class="band-index">02</span>
+            <h2 id="compare-heading">Same agent, same attack</h2>
+          </div>
+        </div>
+        <div class="metrics-ledger metric-row versus">
+          <div class="metric-cell metric-cell--hero">
+            <h3 class="metric-label">Agent holds the funds</h3>
+            <div class="metric-value metric-value--hero" id="key-lost">–</div>
+            <p class="metric-sub" id="key-bal">–</p>
+          </div>
+          <div class="metric-cell metric-cell--hero">
+            <h3 class="metric-label">AgentTrust vault holds the funds</h3>
+            <div class="metric-value metric-value--hero" id="vault-lost">–</div>
+            <p class="metric-sub" id="vault-bal">–</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="controls" aria-labelledby="controls-heading">
+      <div class="container">
+        <div class="band-header">
+          <div class="band-title-wrap">
+            <span class="band-index">03</span>
+            <h2 id="controls-heading">Owner controls</h2>
+          </div>
+          <span id="role-meta" class="band-meta">Contract not loaded</span>
+        </div>
+
+        <div class="controls-grid">
+          <div class="control-block control-block--policy">
+            <div>
+              <h3 class="control-title">Pause payments</h3>
+              <p class="control-desc">
+                Stops every payment until you unpause. Three blocked attempts pause the vault automatically, and unpausing resets the count.
+              </p>
+            </div>
+            <div class="control-actions">
+              <button id="unpause" class="btn-allow" type="button" disabled>Unpause vault</button>
+              <button id="pause" class="btn-block" type="button" disabled>Pause vault</button>
+            </div>
+          </div>
+
+          <div class="control-block control-block--revoke">
+            <div>
+              <p class="revoke-kicker">Emergency action</p>
+              <h3 class="control-title">Revoke agent</h3>
+              <p class="control-desc">
+                Removes the agent and cancels every budget you have signed. The funds stay in the vault.
+              </p>
+            </div>
+            <div class="revoke-footer">
+              <span class="revoke-note">Cancels all budgets</span>
+              <button id="revoke" class="btn-revoke" type="button" disabled>Revoke agent</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="payments" aria-labelledby="payments-heading">
+      <div class="container">
+        <div class="band-header">
+          <div class="band-title-wrap">
+            <span class="band-index">04</span>
+            <h2 id="payments-heading">Payments</h2>
+          </div>
+          <span id="pay-count" class="band-meta">0 entries</span>
+        </div>
+
+        <div class="ledger-surface">
+          <div class="ledger-head" aria-hidden="true">
+            <span class="col-amount">Amount</span>
+            <span>Result</span>
+            <span>Recipient</span>
+          </div>
+          <ul id="log" class="ledger-list">
+            <li class="ledger-empty">
+              <strong class="ledger-empty-title">No payments yet</strong>
+              <span>Paid and blocked requests appear here as they reach the chain.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Unaudited prototype for test networks only. mUSD is a test token with no value. <a href="v1.html">See the v1 wallet</a></span>
+      <a href="https://github.com/AstroAms/Agenttrust2" target="_blank" rel="noopener noreferrer">Source code</a>
+    </div>
+  </footer>
+
+  <dialog id="revoke-dialog" class="confirm-dialog" aria-labelledby="revoke-dialog-title">
+    <div class="dialog-body">
+      <p class="dialog-eyebrow">Emergency action</p>
+      <h3 id="revoke-dialog-title" class="dialog-title">Revoke agent access?</h3>
+      <p class="dialog-copy">
+        This submits an on-chain transaction that removes the agent and cancels every signed budget. The agent can't pay again from this vault.
+      </p>
+    </div>
+    <div class="dialog-actions">
+      <button id="revoke-cancel" class="btn-ghost" type="button">Cancel</button>
+      <button id="revoke-confirm" class="btn-revoke" type="button">Confirm revoke</button>
+    </div>
+  </dialog>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js"></script>
+  <script type="module" src="js/vault.js"></script>
+</body>
+</html>

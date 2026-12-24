@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="On-chain spending permissions for AI agents.">
+  <title>AgentTrust — On-Chain Spending Permissions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="brand" href="#top" aria-label="AgentTrust home">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" stroke="#172B3A" stroke-width="1.5"/>
+          <path d="M12 6.5V17.5" stroke="#172B3A" stroke-width="1.5"/>
+          <path d="M7.5 12H16.5" stroke="#A47750" stroke-width="1.5"/>
+        </svg>
+        <span>AgentTrust</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary sections">
+        <a href="#overview">Overview</a>
+        <a href="#controls">Controls</a>
+        <a href="#payments">Payments</a>
+        <a href="./">Live v2 demo</a>
+      </nav>
+
+      <div class="masthead-meta">
+        <span id="conn-pill" class="status-pill" aria-live="polite">Wallet disconnected</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="container intro-grid">
+        <div>
+          <p class="eyebrow">On-chain custody &amp; policy</p>
+          <h1 id="page-title">AgentTrust</h1>
+          <p class="intro-lead">
+            Your agent spends only what you allow. Enforced directly by the wallet contract, outside the agent prompt.
+          </p>
+        </div>
+
+        <div class="connect-panel">
+          <label class="field-label" for="addr">
+            <span>Wallet contract address</span>
+            <span class="field-hint">EVM address</span>
+          </label>
+          <div class="input-group">
+            <input
+              id="addr"
+              type="text"
+              placeholder="0x…"
+              autocomplete="off"
+              spellcheck="false"
+            >
+            <button id="load" class="btn-primary" type="button">Connect and load</button>
+          </div>
+          <div class="connect-footer">
+            <p id="msg" role="status" aria-live="polite">Enter a deployed AgentWallet address to connect.</p>
+            <div class="connect-links">
+              <button id="switch-net" class="btn-link" type="button" hidden>Switch to Sepolia</button>
+              <a id="scan" class="scan-link" target="_blank" rel="noopener noreferrer" hidden>
+                View on Etherscan
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="overview" aria-labelledby="overview-heading">
+      <div class="container">
+        <div class="band-header">
+          <div class="band-title-wrap">
+            <span class="band-index">01</span>
+            <h2 id="overview-heading">Overview</h2>
+          </div>
+          <span id="contract-meta" class="band-meta">No contract loaded</span>
+        </div>
+
+        <div class="metrics-ledger" role="region" aria-label="Contract overview metrics">
+          <div class="metric-row metric-row--primary">
+            <div class="metric-cell metric-cell--hero">
+              <div class="metric-label">Balance</div>
+              <div class="metric-value metric-value--hero" id="bal">–</div>
+              <p class="metric-sub">Vault funds held by contract</p>
+            </div>
+
+            <div class="metric-cell metric-cell--hero">
+              <div class="metric-label-row">
+                <div class="metric-label">Spent today</div>
+                <span id="spend-pct" class="metric-pct mono">–</span>
+              </div>
+              <div class="metric-value metric-value--hero" id="spent">–</div>
+              <p class="metric-sub" id="spent-limit">UTC daily spending window</p>
+              <div class="meter-track" aria-hidden="true">
+                <div id="spend-meter" class="meter-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="metric-row metric-row--secondary">
+            <div class="metric-cell metric-cell--compact">
+              <div class="metric-label">Agent</div>
+              <div class="metric-inline">
+                <div class="metric-value agent-status" id="ag">–</div>
+                <span class="metric-sub metric-sub--inline" id="ag-addr">Execution authority</span>
+              </div>
+            </div>
+
+            <div class="metric-cell metric-cell--compact">
+              <div class="metric-label">Permission ends</div>
+              <div class="metric-inline">
+                <div class="metric-value is-date" id="exp">–</div>
+                <span class="metric-sub metric-sub--inline">On-chain expiry</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="controls" aria-labelledby="controls-heading">
+      <div class="container">
+        <div class="band-header">
+          <div class="band-title-wrap">
+            <span class="band-index">02</span>
+            <h2 id="controls-heading">Owner controls</h2>
+          </div>
+          <span id="role-meta" class="band-meta">Contract not loaded</span>
+        </div>
+
+        <div class="controls-grid">
+          <div class="control-block control-block--policy">
+            <div>
+              <h3 class="control-title">Recipient permissions</h3>
+              <p class="control-desc">
+                Allow or block destination addresses. Payments to any address not on the allowlist are rejected by the contract.
+              </p>
+              <label class="field-label" for="rec">
+                <span>Recipient address</span>
+                <span class="field-hint">setRecipient</span>
+              </label>
+              <div class="address-field">
+                <span class="address-prefix" aria-hidden="true">To</span>
+                <input
+                  id="rec"
+                  type="text"
+                  placeholder="0x…"
+                  autocomplete="off"
+                  spellcheck="false"
+                  aria-describedby="rec-hint"
+                >
+              </div>
+              <p id="rec-hint" class="field-feedback">Owner wallet required to modify permissions.</p>
+            </div>
+            <div class="control-actions">
+              <button id="allow" class="btn-allow" type="button">Allow recipient</button>
+              <button id="block" class="btn-block" type="button">Block recipient</button>
+            </div>
+          </div>
+
+          <div class="control-block control-block--revoke">
+            <div>
+              <p class="revoke-kicker">Emergency action</p>
+              <h3 class="control-title">Revoke agent</h3>
+              <p class="control-desc">
+                Immediately terminates the current agent’s spending authority by setting the authorized address to zero on-chain.
+              </p>
+            </div>
+            <div class="revoke-footer">
+              <span class="revoke-note">Permanent &amp; irreversible</span>
+              <button id="revoke" class="btn-revoke" type="button">Revoke agent</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="payments" aria-labelledby="payments-heading">
+      <div class="container">
+        <div class="band-header">
+          <div class="band-title-wrap">
+            <span class="band-index">03</span>
+            <h2 id="payments-heading">Payments</h2>
+          </div>
+          <span id="pay-count" class="band-meta">0 entries</span>
+        </div>
+
+        <div class="ledger-surface">
+          <div class="ledger-head" aria-hidden="true">
+            <span class="col-amount">Amount</span>
+            <span>Memo</span>
+            <span>Recipient</span>
+          </div>
+          <ul id="log" class="ledger-list">
+            <li class="ledger-empty">
+              <strong class="ledger-empty-title">No wallet loaded</strong>
+              <span>Connect a deployed AgentWallet contract above to inspect on-chain payments.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Unaudited prototype for test networks only.</span>
+      <a href="https://github.com/AstroAms/Agenttrust2" target="_blank" rel="noopener noreferrer">Source code</a>
+    </div>
+  </footer>
+
+  <dialog id="revoke-dialog" class="confirm-dialog" aria-labelledby="revoke-dialog-title">
+    <div class="dialog-body">
+      <p class="dialog-eyebrow">Permanent action</p>
+      <h3 id="revoke-dialog-title" class="dialog-title">Revoke agent access?</h3>
+      <p class="dialog-copy">
+        This submits an on-chain transaction that permanently sets the agent address to zero. Future payment requests will be rejected and the agent cannot be restored.
+      </p>
+    </div>
+    <div class="dialog-actions">
+      <button id="revoke-cancel" class="btn-ghost" type="button">Cancel</button>
+      <button id="revoke-confirm" class="btn-revoke" type="button">Confirm revoke</button>
+    </div>
+  </dialog>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "agenttrust",
+  "private": true,
+  "scripts": {
+    "test": "hardhat test",
+    "demo": "./demo.sh",
+    "node": "hardhat node",
+    "deploy": "hardhat run scripts/deploy-vault.js --network localhost",
+    "agent": "hardhat run scripts/llm-agent.js --network localhost",
+    "mcp": "node scripts/mcp-server.js",
+    "web": "node scripts/server.js",
+    "setup:testnet": "node scripts/setup-testnet.js",
+    "deploy:hoodi": "hardhat run scripts/deploy-vault.js --network hoodi",
+    "agent:hoodi": "hardhat run scripts/llm-agent.js --network hoodi",
+    "deploy:v1": "hardhat run scripts/deploy.js --network localhost",
+    "agent:v1": "hardhat run scripts/agent.js --network localhost"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "5.0.0",
+    "hardhat": "^2.30.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  }
+}

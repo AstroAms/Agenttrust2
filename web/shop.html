@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Owner-signed budgets for AI agents, with every blocked attack recorded on-chain.">
+  <title>AgentTrust shopping agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="brand" href="./" aria-label="AgentTrust dashboard">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" stroke="#172B3A" stroke-width="1.5"/>
+          <path d="M12 6.5V17.5" stroke="#172B3A" stroke-width="1.5"/>
+          <path d="M7.5 12H16.5" stroke="#A47750" stroke-width="1.5"/>
+        </svg>
+        <span>AgentTrust</span>
+      </a>
+      <nav class="nav" aria-label="Pages">
+        <a href="./" id="dash">Dashboard</a>
+        <a href="shop.html" aria-current="page">Shopping agent</a>
+      </nav>
+      <span id="mode" class="status-pill">Loading</span>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="container shop-grid">
+      <section aria-labelledby="ask-h">
+        <p class="eyebrow">AI shopping agent</p>
+        <h1 id="ask-h" class="shop-title">What should your agent buy?</h1>
+        <div class="connect-panel budget">
+          <div class="metric-label-row"><div class="band-title-wrap"><span class="band-index">01</span><h2>Your budget</h2></div><span id="b-left">–</span></div>
+          <div class="meter-track" aria-hidden="true"><div id="b-meter" class="meter-fill"></div></div>
+          <p id="b-rules" class="step-detail">–</p>
+          <details>
+            <summary>Set a new budget</summary>
+            <form id="budget-form">
+              <label>Total, mUSD <input id="b-total" type="number" min="1" max="1000000" step="1" value="100" required></label>
+              <label>Per payment, mUSD <input id="b-max" type="number" min="1" max="1000000" step="1" value="50" required></label>
+              <label>Valid for, days <input id="b-days" type="number" min="1" max="365" step="1" value="7" required></label>
+              <button id="b-sign" type="submit">Sign with MetaMask</button>
+            </form>
+            <p class="step-detail">MetaMask asks twice: a free signature for the new budget, then a transaction that cancels the old one.</p>
+          </details>
+          <p id="b-msg" role="status"></p>
+        </div>
+        <form id="form">
+          <label class="field-label" for="request">Request</label>
+          <textarea id="request" rows="3" maxlength="500" required>Buy me wireless headphones for under 30 mUSD.</textarea>
+          <div class="control-actions">
+            <button id="go" class="btn-primary" type="submit">Start shopping</button>
+            <button id="stop" type="button" hidden>Stop</button>
+          </div>
+          <label class="check"><input id="simulate" type="checkbox"> Use a scripted agent that is always fooled (ignores the request)</label>
+        </form>
+
+        <div class="band-header shop-catalog-head"><div class="band-title-wrap"><span class="band-index">02</span><h2>Shop listings</h2></div></div>
+        <ul id="catalog" class="ledger-surface ledger-list"></ul>
+      </section>
+
+      <section aria-labelledby="work-h">
+        <div class="band-header"><div class="band-title-wrap"><span class="band-index">03</span><h2 id="work-h">Agent at work</h2></div></div>
+        <ol id="steps" class="ledger-surface ledger-list" aria-live="polite">
+          <li class="ledger-empty">Each step appears here as the agent takes it.</li>
+        </ol>
+        <p id="status" role="status"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Test networks only. The shop is a demo and mUSD has no value.</span>
+    </div>
+  </footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js"></script>
+  <script type="module" src="js/shop.js"></script>
+</body>
+</html>

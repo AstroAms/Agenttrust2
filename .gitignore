@@ -1,0 +1,9 @@
+node_modules
+artifacts
+cache
+deployment.json
+.env
+.env.*
+!.env.example
+web/vault.local.json
+video/
